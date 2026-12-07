@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kinés Martinique (972)</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self'; img-src 'self' data: https://data.geopf.fr https://cdnjs.cloudflare.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Annuaire des 949 kinésithérapeutes de Martinique : recherche par commune et spécialité (sport, pédiatrie, vestibulaire), téléphone, adresse, carte et densité par commune.">
+<meta name="description" content="Annuaire des 975 kinésithérapeutes de Martinique : recherche par commune et spécialité (sport, pédiatrie, vestibulaire), téléphone, adresse, carte et densité par commune.">
 <link rel="canonical" href="https://annuaire-kines-martinique.fr/annuaire-kines-martinique.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Kiné Martinique">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Kiné Martinique — l’annuaire des kinésithérapeutes de la Martinique">
-<meta property="og:description" content="Annuaire des 949 kinésithérapeutes de Martinique : recherche par commune et spécialité (sport, pédiatrie, vestibulaire), téléphone, adresse, carte et densité par commune.">
+<meta property="og:description" content="Annuaire des 975 kinésithérapeutes de Martinique : recherche par commune et spécialité (sport, pédiatrie, vestibulaire), téléphone, adresse, carte et densité par commune.">
 <meta property="og:url" content="https://annuaire-kines-martinique.fr/annuaire-kines-martinique.html">
 <meta property="og:image" content="https://annuaire-kines-martinique.fr/images/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -153,7 +153,7 @@
     <div class="wrap">
       <div class="shd">
         <div data-rv><div class="label">Densité</div><h2 class="serif">Combien de kinés <em>pour 10 000 habitants ?</em></h2></div>
-        <p data-rv style="--d:1">Kinés de l’annuaire par commune, rapportés à la population INSEE. Les 29 kinés du centre de rééducation de Lajus (Le Carbet) ne sont pas comptés. Cliquez une commune pour voir ses praticiens.</p>
+        <p data-rv style="--d:1">Kinés de l’annuaire par commune, rapportés à la population INSEE. Les <span id="n-lajus">30</span> kinés du centre de rééducation de Lajus (Le Carbet) ne sont pas comptés. Cliquez une commune pour voir ses praticiens.</p>
       </div>
       <div class="bezel ashell" data-rv><div class="core dens">
         <div class="dstats" id="dstats"></div>
@@ -178,11 +178,11 @@
     <div class="wrap">
       <div class="label" data-rv>05 — Sources</div>
       <h2 class="serif" data-rv style="--d:1">Une liste vérifiée, <em>source par source.</em></h2>
-      <p class="sub" data-rv style="--d:2">La base est l'annuaire officiel de l'Ordre des masseurs-kinésithérapeutes : <span id="n-ordre">—</span> inscrits avec une adresse en Martinique (octobre 2026). Doctolib, l'IPPP et PagesJaunes complètent les spécialités et les téléphones. Les fiches « non vérifiées » ne s'appuient que sur une seule source : elles peuvent être inexactes.</p>
+      <p class="sub" data-rv style="--d:2">La base est l'annuaire officiel de l'Ordre des masseurs-kinésithérapeutes : <span id="n-ordre">—</span> inscrits avec une adresse en Martinique (octobre 2026). Elle est comparée au registre officiel RPPS de l'Agence du Numérique en Santé (<span class="js-rpps">—</span> kinés en Martinique au <span id="d-rpps">—</span>) pour ajouter les nouveaux praticiens et retirer les départs. Doctolib, l'IPPP et PagesJaunes complètent les spécialités et les téléphones. Les fiches « non vérifiées » ne s'appuient que sur une seule source : elles peuvent être inexactes.</p>
       <div class="bezel bshell" data-rv><div class="bars core">
         <div class="bar"><span>Cet annuaire</span><span class="tr"><i data-n="total" style="background:var(--coral)"></i></span><b class="js-total">—</b></div>
         <div class="bar"><span>Ordre des kinés</span><span class="tr"><i data-n="ordre"></i></span><b class="js-ordre">—</b></div>
-        <div class="bar"><span>ANS (RPPS)</span><span class="tr"><i data-n="859" style="opacity:.45"></i></span><b>859</b></div>
+        <div class="bar"><span>ANS (RPPS)</span><span class="tr"><i data-n="rpps" style="opacity:.45"></i></span><b class="js-rpps">—</b></div>
       </div></div>
       <div class="ctas" data-rv><a class="btn" href="#annuaire">Rechercher un kiné <span class="ic" aria-hidden="true">↗</span></a><a class="ghost" href="#carte">Voir la carte</a></div>
       <p class="fine">Spécialité « Kinésithérapie » : profession affichée par Doctolib. Les autres spécialités ne sont indiquées que si Doctolib ou l'IPPP les mentionnent. Les téléphones ne sont affichés que lorsqu'une source publique les donne. Vérifiez les coordonnées et qualifications auprès du praticien ou de l'Ordre des masseurs-kinésithérapeutes de Martinique.</p>
@@ -1989,6 +1989,101 @@ D.forEach(r => {
 // Téléphones seuls pour les fiches IPPP sans spécialités relevées
 // Sources : retire une virgule de tête laissée quand la première source d'une ligne a été retirée
 D.forEach(r => { r[4] = r[4].replace(/^(,\s*)+/, ''); });
+// <RPPS_MAJ> Bloc écrit par outils/maj-rpps.mjs : ne pas modifier à la main
+// Registre RPPS (Annuaire Santé, Agence du Numérique en Santé, licence ouverte 2.0)
+const RPPS_MAJ = { date: "2026-12-07", total: 950,
+// [nom, commune, adresse, rpps, téléphone]
+ajouts: [
+["Luc Brohier","Le Lorrain","Quartier Vallon, Route de Fond Massacre, 97214 Le Lorrain","10101821311","05 96 53 27 27"],
+["Benjamin Picard","Ducos","Quartier Bac, 97224 Ducos","10110564621",""],
+["Eloise Boumdine","Fort-de-France","Apt A72 - Etg 7 - Bat. a, 12 Rue Moi Laminaire, Residence Marina Home, 97200 Fort-de-France","10112191597",""],
+["Diana Sanchez Diaz","Case-Pilote","474 Rue Jean-Claude Zie-Me, Village Medicale, 97222 Case-Pilote · 41 Allee des Alamandas, 97233 Schoelcher","10112199004",""],
+["Valentin Bernard","Fort-de-France","Scm Mk Redoute, 125 Route de Redoute, 97200 Fort-de-France","10112288294",""],
+["Florian Poirriez","Fort-de-France","Centre de Soin Lbj, 17 Rue Pietonne, Zac de Riviere-Roche, 97200 Fort-de-France","10112659981",""],
+["Ludvy Vaillant","Rivière-Salée","Centre Medical de l'Espace Sud, 64 Rue Joinville Saint Prix, 97215 Rivière-Salée","10102156279",""],
+["Lou Bernard","Le François","Rue Couturier, 97240 Le François","10112218051",""],
+["Thelma Fialon","Le Robert","Cabinet de Kinesitherapie Cerin, 3 Rue des Filaos, Zac Moulin a Vent, 97231 Le Robert","10108034793",""],
+["Melissa Houyoux","Saint-Esprit","35 Rue Schoelcher, 97270 Saint-Esprit","10108419283","05 96 56 78 60"],
+["Lucile Dufeu","Le Marin","10 Rue Anatole France, 97290 Le Marin","10108854117",""],
+["Emilie Ducourtieux","Saint-Esprit","Morne Lavaleur, 97270 Saint-Esprit","10108986281",""],
+["Diego Piñol Vicente","Fort-de-France","50 Rue de Clairiere, De la Clairiere, 97200 Fort-de-France","10112900401",""],
+["Lucía Cidón Palacio","Le Carbet","Quartier Lajus, 97221 Le Carbet","10112930572",""],
+["Sam Perez","Le Lamentin","Immeuble les Coraux, Basse Gondeau Californie, 97232 Le Lamentin","10112934962",""],
+["Xabier Olaizola Larranga","Le Lorrain","Quartier Vallon, Route de Fond Massacre, 97214 Le Lorrain","10107961426","05 96 53 27 27"],
+["Alexandre Vue","Le Lamentin","272 Impasse Saint-James, Quartier Acajou, 97232 Le Lamentin","10111002647",""],
+["Wandrille Tailliandier","Rivière-Pilote","Place de l'Eglise, La Josseaud, 97211 Rivière-Pilote","10112829865",""],
+["Gabriel Serbu","La Trinité","13 Rue Romul Gerard Telle, 97220 La Trinité","10112882633",""],
+["Rafael Mateos","Schoelcher","14 Rue Emilius Lovince, 97233 Schoelcher","10109658285",""],
+["Jérôme Dulière","Le Marigot","Cabinet Blondin Eric, 19 Route Principale, 97225 Le Marigot","10110564654",""],
+["Grégoire Marie-Eugenie","Saint-Esprit","35 Rue Schoelcher, 97270 Saint-Esprit","10111108758","05 96 56 78 60"],
+["Adrian Dodik","Ducos","Quartier Bac, 97224 Ducos","10111681507",""],
+["Martin Garrigue","Ducos","3 Rue Simeon Dufrene, 97224 Ducos","10112275382",""],
+["Julie Thiesse","Schoelcher","14 Rue Emilius Lovince, 97233 Schoelcher","10112456198",""],
+["Manuel Angel Iruela Sanchez","Fort-de-France","43 Route de Cluny, 97200 Fort-de-France","10107803933",""],
+["Kazya Edgard","Le Marin","Boulevard Allegre, 97290 Le Marin","10110067856","05 96 74 92 05"],
+["Laïsnha Tavernier","Fort-de-France","Quartier la Meynard, 97261 Fort-de-France","10112329320","05 96 55 20 00"],
+["Jessica Fourcade","Fort-de-France","Residence la Meynard Bat. Melodie B RDC, 97200 Fort-de-France","10112574362",""],
+["Charline Alsteens","Fort-de-France","718 Avenue Jacques Roumain, 97200 Fort-de-France","10112900328",""]
+],
+retraits: ["10005291330","10108966143","10101972312","10111627047"],
+// [rpps, commune, nouvelle adresse]
+demenages: [
+["10102264503","Saint-Esprit","Quartier Morne Lavaleur, 97270 Saint-Esprit"],
+["10112274054","Le Lamentin","Route de Bois Carre, Impasse des Lauriers, 97232 Le Lamentin"],
+["10101444114","Le Marin","Boulevard Allegre, 97290 Le Marin"]
+],
+// [rpps, téléphone]
+tels: [
+["10005696173","05 96 60 85 75"],
+["10005783260","05 96 71 43 92"],
+["10005942239","05 96 97 12 22"],
+["10005963979","05 96 97 20 03"],
+["10005798458","05 96 39 07 41"],
+["10005497275","05 96 50 43 64"],
+["10005513832","05 96 69 37 35"],
+["10005845002","05 96 69 37 20"],
+["10006017122","05 96 30 10 99"],
+["10005329106","05 96 30 10 99"],
+["10005845069","05 96 56 29 86"],
+["10005360234","05 96 39 41 02"],
+["10108034835","05 96 63 01 02"],
+["10005472286","05 96 71 82 04"],
+["10005651707","05 96 73 70 76"],
+["10005705743","05 96 63 71 25"],
+["10005813471","05 96 50 29 79"],
+["10005506539","05 96 68 69 45"],
+["10005833081","05 96 54 55 88"],
+["10101959079","05 96 30 10 99"],
+["10005499792","05 96 54 34 26"],
+["10101100179","05 96 30 10 99"],
+["10005720247","05 96 51 67 16"],
+["10108727552","05 96 53 27 27"],
+["10111229380","05 96 53 27 27"],
+["10005767305","05 96 53 27 27"],
+["10005561021","05 96 53 27 27"],
+["10005753461","05 96 53 27 27"],
+["10005778138","05 96 53 27 27"],
+["10108983338","05 96 97 20 03"],
+["10108012385","05 96 97 20 03"],
+["10110545349","05 96 97 12 22"],
+["10110655163","05 96 97 12 22"],
+["10101172673","05 96 68 98 74"],
+["10005528657","05 96 39 17 71"],
+["10111922265","05 96 62 28 47"],
+["10005712624","05 96 62 50 03"],
+["10110864906","05 96 62 28 47"],
+["10102040978","05 96 62 28 47"],
+["10109805167","05 96 62 28 47"]
+] };
+for (let i = D.length - 1; i >= 0; i--) if (RPPS_MAJ.retraits.includes(D[i].rpps)) D.splice(i, 1);
+RPPS_MAJ.demenages.forEach(([rpps, commune, adr]) => { const r = D.find(x => x.rpps === rpps); r[1] = commune; r.adr = adr;
+  // Numéro emprunté à l'ancien cabinet : il ne vaut plus à la nouvelle adresse
+  const sources = r[4].replace(/(, PagesJaunes)?, (fixe du cabinet \([^)]*\)|tél\. du cabinet [^,]*)/g, '');
+  if (sources !== r[4]) delete r.tel;
+  r[4] = sources + ', adresse RPPS'; });
+RPPS_MAJ.tels.forEach(([rpps, tel]) => { const r = D.find(x => x.rpps === rpps); if (!r.tel) { r.tel = tel; r[4] += ', tél. RPPS'; } });
+RPPS_MAJ.ajouts.forEach(([nom, commune, adr, rpps, tel]) => { const r = [nom, commune, 'non renseignée', 'ordre', 'RPPS']; r.rpps = rpps; if (adr) r.adr = adr; if (tel) r.tel = tel; D.push(r); });
+// </RPPS_MAJ>
 // Fiches générées par outils/generer-fiches.mjs : page de chaque kiné et position de son cabinet.
 // Le nom sert de garde-fou : si les données ont changé sans régénérer les fiches, le lien n'est pas posé.
 (window.FICHES || []).forEach((f, i) => { const r = D[i]; if (r && r[0] === f[0]) { r.slug = f[1]; r.lat = f[2]; r.lon = f[3]; } });
@@ -2008,8 +2103,10 @@ document.querySelectorAll('.js-total').forEach(el => el.textContent = D.length);
 document.getElementById('n-communes').textContent = communes.length;
 document.getElementById('fdf-count').textContent = D.filter(r => r[1] === 'Fort-de-France').length;
 document.querySelectorAll('.js-ordre, #n-ordre').forEach(el => el.textContent = ORDRE.length);
+document.querySelectorAll('.js-rpps').forEach(el => el.textContent = RPPS_MAJ.total);
+document.getElementById('d-rpps').textContent = RPPS_MAJ.date.split('-').reverse().join('/');
 {
-  const val = {total: D.length, ordre: ORDRE.length}, bars = [...document.querySelectorAll('.bar i[data-n]')];
+  const val = {total: D.length, ordre: ORDRE.length, rpps: RPPS_MAJ.total}, bars = [...document.querySelectorAll('.bar i[data-n]')];
   const n = i => val[i.dataset.n] || +i.dataset.n, max = Math.max(...bars.map(n));
   bars.forEach(i => i.style.width = (n(i) / max * 100).toFixed(1) + '%');
 }
@@ -2156,10 +2253,11 @@ render();
 // Densité : kinés de l'annuaire pour 10 000 habitants, une barre par commune (hors centre de Lajus)
 (function(){
   const POP = [['Case-Pilote',4537],['La Trinité',11454],['Rivière-Salée',11829],['Le Carbet',3721],['Sainte-Luce',9410],['Le Lorrain',6566],['Le Diamant',6161],['Le Marin',8486],['Les Trois-Îlets',6507],['Le Lamentin',39400],['Le Robert',21553],['Le Vauclin',8483],['Saint-Esprit',10322],['Le François',15778],['Le Marigot',2948],['Fort-de-France',75506],['Ducos',18105],['Schœlcher',19478],['Sainte-Marie',14756],['Basse-Pointe',2852],['Sainte-Anne',4306],['Rivière-Pilote',11604],['Gros-Morne',9610],['Fonds-Saint-Denis',640],['Saint-Pierre',3961],['Le Morne-Rouge',4388],['Saint-Joseph',16258],['Les Anses-d\'Arlet',3912],['Le Morne-Vert',1718],['L\'Ajoupa-Bouillon',1682],['Grand\'Rivière',487],['Macouba',987],['Le Prêcheur',1479],['Bellefontaine',1746]];
-  // Kinés comptés en direct dans l'annuaire (D), sauf les 29 du centre de rééducation de Lajus (Le Carbet)
+  // Kinés comptés en direct dans l'annuaire (D), sauf ceux du centre de rééducation de Lajus (Le Carbet)
   const cle = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').toLowerCase();
   const lajus = r => (r.adr || '').split(' · ')[0] === 'Quartier Lajus, 97221 Le Carbet';
   const nb = {}, nomD = {};
+  document.getElementById('n-lajus').textContent = D.filter(lajus).length;
   D.forEach(r => { if (lajus(r)) return; const k = cle(r[1]); nb[k] = (nb[k] || 0) + 1; nomD[k] = r[1]; });
   const rows = POP.map(([c, p]) => { const k = nb[cle(c)] || 0; return { c, p, k, q: nomD[cle(c)] || c, d: k / p * 1e4 }; }).sort((a, b) => b.d - a.d);
   const P = rows.reduce((s, r) => s + r.p, 0), K = rows.reduce((s, r) => s + r.k, 0), moy = K / P * 1e4;
