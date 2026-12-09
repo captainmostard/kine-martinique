@@ -522,7 +522,10 @@ body.menu-open{overflow:hidden}
 .actions .btn{justify-content:space-between;width:100%}
 .actions .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions .ghost{justify-content:center;width:100%}
-.actions .note-tel{color:var(--muted);text-align:center;font-size:14px;margin:4px 0 0}
+.actions .note-tel{color:var(--muted);text-align:center;font-size:14px;margin:0 0 4px}
+.actions .wa{gap:10px;background:#0b6b4f;border-color:#0b6b4f;color:#fff}
+.actions .wa:hover{background:#095a42}
+.actions .wa svg{width:20px;height:20px;flex:none}
 .fgrid{display:grid;grid-template-columns:1fr 380px;gap:clamp(24px,3vw,40px);align-items:start;padding-bottom:clamp(96px,10vw,160px)}
 .fgrid>*{min-width:0}
 .fcol{display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)}
