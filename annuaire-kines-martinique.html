@@ -2085,8 +2085,8 @@ RPPS_MAJ.ajouts.forEach(([nom, commune, adr, rpps, tel]) => { const r = [nom, co
 // Infos envoyées par les kinés eux-mêmes : [rpps, spécialités]. Elles remplacent les spécialités connues.
 const INFOS_KINES = [
 ["10005822050","Kinésithérapie du sport, Thérapie manuelle"],
-["10005567093","Rééducation périnéale et urologique, rééducation ano-rectale, périnée de la femme enceinte, pré/post-partum, douleurs pelviennes, endométriose, sexologie, Pilates"],
-["10005642722","Périnéologie féminine, masculine et pédiatrique, rééducation ano-rectale, pré/post-partum, Pilates, sexologie, douleurs pelviennes, endométriose, cancer du sein"],
+["10005567093","Rééducation périnéale et urologique, rééducation ano-rectale, périnée de la femme enceinte, pré/post-partum, douleurs pelviennes, endométriose, cancer du sein, sexologie, Pilates"],
+["10005642722","Périnéologie féminine et masculine, périnéologie pédiatrique, rééducation ano-rectale, pré/post-partum, Pilates, sexologie, douleurs pelviennes, endométriose, cancer du sein, sport"],
 ["10005678346","Rééducation en pelvi-périnéologie"]
 ];
 INFOS_KINES.forEach(([rpps, sp]) => { const r = D.find(x => x.rpps === rpps); if (r) { r.spec2 = sp; r[4] += ', infos du praticien'; } });
