@@ -2083,6 +2083,11 @@ RPPS_MAJ.demenages.forEach(([rpps, commune, adr]) => { const r = D.find(x => x.r
 RPPS_MAJ.tels.forEach(([rpps, tel]) => { const r = D.find(x => x.rpps === rpps); if (!r.tel) { r.tel = tel; r[4] += ', tél. RPPS'; } });
 RPPS_MAJ.ajouts.forEach(([nom, commune, adr, rpps, tel]) => { const r = [nom, commune, 'non renseignée', 'ordre', 'RPPS']; r.rpps = rpps; if (adr) r.adr = adr; if (tel) r.tel = tel; D.push(r); });
 // </RPPS_MAJ>
+// Infos envoyées par les kinés eux-mêmes : [rpps, spécialités]. Elles remplacent les spécialités connues.
+const INFOS_KINES = [
+["10005822050","Kinésithérapie du sport, Thérapie manuelle"]
+];
+INFOS_KINES.forEach(([rpps, sp]) => { const r = D.find(x => x.rpps === rpps); if (r) { r.spec2 = sp; r[4] += ', infos du praticien'; } });
 // Fiches générées par outils/generer-fiches.mjs : page de chaque kiné et position de son cabinet.
 // Le nom sert de garde-fou : si les données ont changé sans régénérer les fiches, le lien n'est pas posé.
 (window.FICHES || []).forEach((f, i) => { const r = D[i]; if (r && r[0] === f[0]) { r.slug = f[1]; r.lat = f[2]; r.lon = f[3]; } });
