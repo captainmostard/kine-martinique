@@ -1942,33 +1942,8 @@ TEL_CABINET.forEach(([adr, tel]) => D.forEach(r => {
   r[4] += ', tél. du cabinet communiqué à l\'annuaire';
 }));
 
-// Fixe du cabinet partagé : quand un kiné a un numéro fixe (0596), ses collègues sans numéro
-// installés à la même adresse le reçoivent aussi. Les portables (0696) restent personnels.
-// Si deux fixes différents existent pour une même adresse, on ne propage rien.
-(function(){
-  const cle = a => a.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
-  const fixe = t => {
-    for (const p of (t || '').split('/')) {
-      const d = p.replace(/\D/g, ''), n = d.startsWith('596596') ? '0' + d.slice(3) : d;
-      if (/^0596\d{6}$/.test(n)) return n.replace(/(\d\d)(?=\d)/g, '$1 ');
-    }
-    return null;
-  };
-  const parAdresse = {};
-  D.forEach(r => {
-    const f = fixe(r.tel), a = (r.adr || '').split(' · ')[0];
-    if (!f || !a) return;
-    const g = parAdresse[cle(a)] = parAdresse[cle(a)] || { nums: new Set(), source: r[0] };
-    g.nums.add(f);
-  });
-  D.forEach(r => {
-    if (r.tel || !r.adr) return;
-    const g = r.adr.split(' · ').map(a => parAdresse[cle(a)]).find(Boolean);
-    if (!g || g.nums.size !== 1) return;
-    r.tel = [...g.nums][0];
-    r[4] += `, tél. du cabinet repris de la fiche ${g.source}`;
-  });
-})();
+// Pas de recopie automatique d'un numéro entre collègues de la même adresse (retirée le 10 décembre 2026) :
+// un numéro n'est affiché que s'il est publié pour le kiné ou transmis à l'annuaire.
 
 // Kinés salariés du CHU de Martinique (adresse principale au CHU) : standard de l'hôpital, après toutes les autres règles
 // pour qu'il ne se propage pas aux kinés qui n'y font qu'une partie de leur activité.
