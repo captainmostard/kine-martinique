@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kinés Martinique (972)</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self'; img-src 'self' data: https://data.geopf.fr https://cdnjs.cloudflare.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Annuaire des 974 kinésithérapeutes de Martinique : recherche par commune et spécialité (sport, pédiatrie, vestibulaire), téléphone, adresse, carte et densité par commune.">
+<meta name="description" content="Annuaire des 973 kinésithérapeutes de Martinique : recherche par commune et spécialité (sport, pédiatrie, vestibulaire), téléphone, adresse, carte et densité par commune.">
 <link rel="canonical" href="https://annuaire-kines-martinique.fr/annuaire-kines-martinique.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Kiné Martinique">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Kiné Martinique — l’annuaire des kinésithérapeutes de la Martinique">
-<meta property="og:description" content="Annuaire des 974 kinésithérapeutes de Martinique : recherche par commune et spécialité (sport, pédiatrie, vestibulaire), téléphone, adresse, carte et densité par commune.">
+<meta property="og:description" content="Annuaire des 973 kinésithérapeutes de Martinique : recherche par commune et spécialité (sport, pédiatrie, vestibulaire), téléphone, adresse, carte et densité par commune.">
 <meta property="og:url" content="https://annuaire-kines-martinique.fr/annuaire-kines-martinique.html">
 <meta property="og:image" content="https://annuaire-kines-martinique.fr/images/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -210,7 +210,6 @@ const D = [
 ["Arnaud Delsart","Le Lamentin","Kinésithérapie","doctolib","Doctolib"],
 ["Magali Bergounan","Fort-de-France","Kinésithérapie","doctolib","Doctolib"],
 ["Olivier Delaere","Fort-de-France","Kinésithérapie","doctolib","Doctolib"],
-["Marion Guerin","Fort-de-France","Kinésithérapie","doctolib","Doctolib"],
 ["Anne Laure Germain","Fort-de-France","Kinésithérapie","doctolib","Doctolib"],
 ["Yannick Babot","Fort-de-France","Kinésithérapie","doctolib","Doctolib"],
 ["Cyril Chabrand","Fort-de-France","Kinésithérapie","doctolib","Doctolib"],
@@ -2085,7 +2084,10 @@ RPPS_MAJ.ajouts.forEach(([nom, commune, adr, rpps, tel]) => { const r = [nom, co
 // </RPPS_MAJ>
 // Infos envoyées par les kinés eux-mêmes : [rpps, spécialités]. Elles remplacent les spécialités connues.
 const INFOS_KINES = [
-["10005822050","Kinésithérapie du sport, Thérapie manuelle"]
+["10005822050","Kinésithérapie du sport, Thérapie manuelle"],
+["10005567093","Rééducation périnéale et urologique, rééducation ano-rectale, périnée de la femme enceinte, pré/post-partum, douleurs pelviennes, endométriose, sexologie, Pilates"],
+["10005642722","Périnéologie féminine, masculine et pédiatrique, rééducation ano-rectale, pré/post-partum, Pilates, sexologie, douleurs pelviennes, endométriose, cancer du sein"],
+["10005678346","Rééducation en pelvi-périnéologie"]
 ];
 INFOS_KINES.forEach(([rpps, sp]) => { const r = D.find(x => x.rpps === rpps); if (r) { r.spec2 = sp; r[4] += ', infos du praticien'; } });
 // Fiches générées par outils/generer-fiches.mjs : page de chaque kiné et position de son cabinet.
@@ -2100,7 +2102,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt
 const LABEL = {doctolib:'<span class="pill ok"><span class="dot"></span>Vérifié</span>', autre:'<span class="pill ok"><span class="dot"></span>Vérifié</span>', ordre:'<span class="pill ok"><span class="dot"></span>Vérifié</span>', seul:'<span class="pill no"><span class="dot"></span>Non vérifié</span>'};
 const norm = s => (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const SPECS = [...spec.options].map(o => ({v:o.value, t:o.textContent}));
-const hasSpec = (r, s) => s === 'non' ? (!r.spec2 && r[2] === 'non renseignée') : norm(r.spec2 || r[2]).includes(s);
+const hasSpec = (r, s) => s === 'non' ? (!r.spec2 && r[2] === 'non renseignée') : (t => t.includes(s) || (s === 'lymph' && t.includes('cancer du sein')))(norm(r.spec2 || r[2]));
 
 // Chiffres affichés dans la page
 document.querySelectorAll('.js-total').forEach(el => el.textContent = D.length);
@@ -2145,14 +2147,21 @@ function majCarte(list){
   }
   opoints.clearLayers();
   const pts = list.filter(r => r.lat != null);
-  pts.forEach(r => {
-    const m = L.circleMarker([r.lat, r.lon], { radius: rayon(), weight: 1.5, color: '#fff', fillColor: r[3] !== 'seul' ? '#0f4f4a' : '#9aa7a2', fillOpacity: .9 });
+  // Un seul point par cabinet : la bulle donne tous les kinés qui s'y trouvent
+  const lieux = new Map();
+  pts.forEach(r => { const k = r.lat + ',' + r.lon; lieux.has(k) ? lieux.get(k).push(r) : lieux.set(k, [r]); });
+  lieux.forEach(ks => {
+    const m = L.circleMarker([ks[0].lat, ks[0].lon], { radius: rayon(), weight: 1.5, color: '#fff', fillColor: ks.some(r => r[3] !== 'seul') ? '#0f4f4a' : '#9aa7a2', fillOpacity: .9 });
     const div = document.createElement('div');
-    const a = document.createElement(r.slug ? 'a' : 'strong');
-    a.textContent = r[0];
-    if (r.slug) a.href = 'kine/' + r.slug + '.html';
-    div.append(a, document.createElement('br'), r[1]);
-    m.bindPopup(div);
+    if (ks.length > 1) { const t = document.createElement('p'); t.textContent = ks.length + ' kinés à cet endroit'; div.append(t); }
+    [...ks].sort((a, b) => a[0].localeCompare(b[0], 'fr')).forEach(r => {
+      const a = document.createElement(r.slug ? 'a' : 'strong');
+      a.textContent = r[0];
+      if (r.slug) a.href = 'kine/' + r.slug + '.html';
+      div.append(a, document.createElement('br'));
+    });
+    div.append([...new Set(ks.map(r => r[1]))].join(', '));
+    m.bindPopup(div, { maxHeight: 220 });
     opoints.addLayer(m);
   });
   majCarte.cadrer(pts);
