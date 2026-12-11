@@ -1395,7 +1395,7 @@ const ORDRE = [
 ["Gaetan Roy-Camille", "Schoelcher", "2 Rue Victorius Desire, 97233 Schoelcher", "10005694061", ""],
 ["Geraldine Micheron", "Schoelcher", "Centre Medical Village Sante, Avenue Laroche, 1 Residence Grand Village, 97233 Schoelcher", "10005473615", ""],
 ["Jean-Claude Mathurina", "Schoelcher", "Scm Mathurina - Joachim, 14 Voie Principale de Bateliere, 97233 Schoelcher", "10005506521", ""],
-["Jennifer Nicolas", "Schoelcher", "140 Impasse des Abolitions, Cite St Georges, 97233 Schoelcher", "10005943716", ""],
+["Jennifer Nicolas", "Schoelcher", "", "10005943716", ""],
 ["Jordan Gabriel", "Schoelcher", "Mme Paulet Carole, Batiment Local 27 - Patio de Cluny, 97233 Schoelcher", "10101958923", ""],
 ["Julia Lorin", "Schoelcher", "Apt 5, Route de Terreville, Res. les Jardins de Terreville, 97233 Schoelcher", "10101277027", ""],
 ["Katia Manscour", "Schoelcher", "Local Professionnel N° 4, 34 Ancienne Route de Schoelcher, Centre Commercial la Cabresse, 97233 Schoelcher · 82 Rue Edmond Aubin, Res.. la Palmeraie Appt A6, 97233 Schoelcher", "10005874846", ""],
@@ -2063,9 +2063,16 @@ const INFOS_KINES = [
 ["10005678346","Rééducation en pelvi-périnéologie"]
 ];
 INFOS_KINES.forEach(([rpps, sp]) => { const r = D.find(x => x.rpps === rpps); if (r) { r.spec2 = sp; r[4] += ', infos du praticien'; } });
+// Kinés qui exercent uniquement à domicile : [rpps, téléphone, communes desservies]. Aucune adresse n'est publiée,
+// et la fiche apparaît dans chaque commune. La première commune sert de commune principale (densité).
+const DOMICILE_SEUL = [
+["10005943716","06 96 29 43 19",["Schoelcher","Fort-de-France"]]
+];
+DOMICILE_SEUL.forEach(([rpps, tel, secteurs]) => { const r = D.find(x => x.rpps === rpps); if (r) { delete r.adr; r.tel = tel; r[1] = secteurs[0]; r.secteurs = secteurs; r[4] += ', infos du praticien'; } });
 // Fiches générées par outils/generer-fiches.mjs : page de chaque kiné et position de son cabinet.
 // Le nom sert de garde-fou : si les données ont changé sans régénérer les fiches, le lien n'est pas posé.
 (window.FICHES || []).forEach((f, i) => { const r = D[i]; if (r && r[0] === f[0]) { r.slug = f[1]; r.lat = f[2]; r.lon = f[3]; } });
+const dansCommune = (r, c) => r[1] === c || !!r.secteurs?.includes(c);
 const communes = [...new Set(D.map(r => r[1]))].sort((a,b)=>a.localeCompare(b,'fr'));
 const sel = document.getElementById('commune'), hSel = document.getElementById('h-commune');
 communes.forEach(c => { [sel, hSel].forEach(s => { const o = document.createElement('option'); o.value = c; o.textContent = c; s.appendChild(o); }); });
@@ -2080,7 +2087,7 @@ const hasSpec = (r, s) => s === 'non' ? (!r.spec2 && r[2] === 'non renseignée')
 // Chiffres affichés dans la page
 document.querySelectorAll('.js-total').forEach(el => el.textContent = D.length);
 document.getElementById('n-communes').textContent = communes.length;
-document.getElementById('fdf-count').textContent = D.filter(r => r[1] === 'Fort-de-France').length;
+document.getElementById('fdf-count').textContent = D.filter(r => dansCommune(r, 'Fort-de-France')).length;
 document.querySelectorAll('.js-ordre, #n-ordre').forEach(el => el.textContent = ORDRE.length);
 document.querySelectorAll('.js-rpps').forEach(el => el.textContent = RPPS_MAJ.total);
 document.getElementById('d-rpps').textContent = RPPS_MAJ.date.split('-').reverse().join('/');
@@ -2152,8 +2159,8 @@ function render(keep){
   if (!keep) shown = PAGE;
   const v = q.value.trim().toLowerCase(), c = sel.value, s = spec.value, st = statut.value;
   const list = D.filter(r =>
-    (!v || norm(r[0]+' '+r[1]+' '+(r.adr||'')).includes(norm(v))) &&
-    (!c || r[1] === c) &&
+    (!v || norm(r[0]+' '+(r.secteurs||[r[1]]).join(' ')+' '+(r.adr||'')).includes(norm(v))) &&
+    (!c || dansCommune(r, c)) &&
     (!st || (st === 'verifie' ? r[3] !== 'seul' : r[3] === 'seul')) &&
     (!s || hasSpec(r, s)));
   list.sort((a,b) => (a[3]==='seul') - (b[3]==='seul'));
@@ -2161,7 +2168,7 @@ function render(keep){
     const sp = r.spec2 ? esc(r.spec2) : (r[2] === 'non renseignée' ? '<span class="nd">spécialité non renseignée</span>' : esc(r[2]));
     return `<li><span class="n">${String(i+1).padStart(3,'0')}</span>` +
       (r.slug ? `<a class="nm" href="kine/${esc(r.slug)}.html">${esc(r[0])}<span class="go" aria-hidden="true">Fiche →</span>` : `<span class="nm">${esc(r[0])}`) + `<span class="src">${esc(r[4])}${r.rpps ? ' · RPPS ' + esc(r.rpps) : ''}</span>` + (r.slug ? '</a>' : '</span>') +
-      `<span>${esc(r[1])}${r.adr ? `<span class="adr">${esc(r.adr)}</span>` : ''}</span><span class="sp">${sp}</span>` +
+      `<span>${esc((r.secteurs || [r[1]]).join(', '))}${r.secteurs ? '<span class="adr">À domicile uniquement</span>' : r.adr ? `<span class="adr">${esc(r.adr)}</span>` : ''}</span><span class="sp">${sp}</span>` +
       (r.tel ? `<span class="tel">${esc(r.tel)}</span>` : '<span class="tel none" title="Téléphone non indiqué">—</span>') +
       `<span class="st">${LABEL[r[3]]}</span></li>`;
   }).join('') || '<li class="empty">Aucun praticien ne correspond à ces filtres.</li>';
@@ -2225,7 +2232,7 @@ render();
     ['anse-a-l-ane.jpg', 'Anse à l’Âne', 'Les Trois-Îlets'],
   ];
   document.getElementById('mosaic').innerHTML = PHOTOS.map(([img, lieu, commune, cadre]) => {
-    const n = D.filter(r => r[1] === commune).length;
+    const n = D.filter(r => dansCommune(r, commune)).length;
     return `<figure class="ph" data-rv tabindex="0" role="button" data-c="${esc(commune)}"><div class="core"><img src="images/${img}" alt="${esc(lieu)}" loading="lazy"${cadre ? ` style="object-position:${cadre}"` : ''}>` +
       `<figcaption><b>${esc(commune)}</b><span><em>${n} kiné${n > 1 ? 's' : ''} →</em></span></figcaption></div></figure>`;
   }).join('');
