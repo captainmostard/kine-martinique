@@ -184,7 +184,6 @@ https://annuaire-kines-martinique.fr/kine/marion-jalby-le-carbet.html
 https://annuaire-kines-martinique.fr/kine/mathieu-alaerts-le-francois.html
 https://annuaire-kines-martinique.fr/kine/charles-bourgeois-les-trois-ilets.html
 https://annuaire-kines-martinique.fr/kine/sophie-brenac-riviere-salee.html
-https://annuaire-kines-martinique.fr/kine/caroline-deherve-riviere-salee.html
 https://annuaire-kines-martinique.fr/kine/gaelle-fok-chak-riviere-salee.html
 https://annuaire-kines-martinique.fr/kine/stephanie-bouffard-pudal-les-trois-ilets.html
 https://annuaire-kines-martinique.fr/kine/laurent-caduc-les-trois-ilets.html
@@ -277,7 +276,6 @@ https://annuaire-kines-martinique.fr/kine/kevin-weiersmuller-le-robert.html
 https://annuaire-kines-martinique.fr/kine/sylviane-pamphile-fort-de-france.html
 https://annuaire-kines-martinique.fr/kine/damien-sentenat-riviere-pilote.html
 https://annuaire-kines-martinique.fr/kine/kine-otantik-scannapieco-saint-esprit.html
-https://annuaire-kines-martinique.fr/kine/ebp-kine-physio-osteo-ducos.html
 https://annuaire-kines-martinique.fr/kine/manuel-meslin-le-robert.html
 https://annuaire-kines-martinique.fr/kine/maynes-marti-le-lorrain.html
 https://annuaire-kines-martinique.fr/kine/rodolphe-di-maio-fort-de-france.html
@@ -863,7 +861,7 @@ https://annuaire-kines-martinique.fr/kine/remy-henri-jaspar-riviere-salee.html
 https://annuaire-kines-martinique.fr/kine/romain-lecomte-riviere-salee.html
 https://annuaire-kines-martinique.fr/kine/sebastien-henri-jaspar-riviere-salee.html
 https://annuaire-kines-martinique.fr/kine/thibault-sudrie-riviere-salee.html
-https://annuaire-kines-martinique.fr/kine/thomas-wecker-riviere-salee.html
+https://annuaire-kines-martinique.fr/kine/thomas-wecker-le-lamentin.html
 https://annuaire-kines-martinique.fr/kine/vincent-rapinier-riviere-salee.html
 https://annuaire-kines-martinique.fr/kine/arthur-mit-saint-esprit.html
 https://annuaire-kines-martinique.fr/kine/carole-perier-saint-esprit.html
