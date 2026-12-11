@@ -1604,7 +1604,7 @@ const PJ_TEL = [
 ["Geraldine Toribio", "05 96 68 39 43", "PagesJaunes (Géraldine Toribio)"],
 ["Elisabeth Fedronic", "05 96 52 97 27", "PagesJaunes (Elisabeth Fedronic)"],
 ["Sandie Francois", "06 96 83 30 74", "PagesJaunes (Sandie François)"],
-["Carole Perier", "05 96 61 03 70", "PagesJaunes (Perier carole)"],
+["Carole Perier", "05 96 75 09 63", "tél. confirmé par le praticien"],
 ["Gabriel Louis-Achille", "05 96 79 32 09", "PagesJaunes (LOUIS-ACHILLE Gabriel)"],
 ["Guilliano Douglas", "06 96 04 03 08", "PagesJaunes (Douglas Guilliano)"],
 ["Claudine Mambert", "05 96 62 74 80", "PagesJaunes (Mambert Claudine)"],
@@ -2061,7 +2061,8 @@ const INFOS_KINES = [
 ["10005567093","Rééducation périnéale et urologique, rééducation ano-rectale, périnée de la femme enceinte, pré/post-partum, douleurs pelviennes, endométriose, cancer du sein, sexologie, Pilates"],
 ["10005642722","Périnéologie féminine et masculine, périnéologie pédiatrique, rééducation ano-rectale, pré/post-partum, Pilates, sexologie, douleurs pelviennes, endométriose, cancer du sein, sport"],
 ["10005678346","Rééducation en pelvi-périnéologie"],
-["10106645780","Kinésithérapie générale, kiné du sport, cancer du sein"]
+["10106645780","Kinésithérapie générale, kiné du sport, cancer du sein"],
+["10005981294","Balnéothérapie (piscine), vertiges et rééducation vestibulaire, rééducation périnéale homme et femme, rééducation du système musculosquelettique"]
 ];
 INFOS_KINES.forEach(([rpps, sp]) => { const r = D.find(x => x.rpps === rpps); if (r) { r.spec2 = sp; r[4] += ', infos du praticien'; } });
 // Kinés qui exercent uniquement à domicile : [rpps, téléphone, communes desservies]. Aucune adresse n'est publiée,
