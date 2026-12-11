@@ -2,5 +2,6 @@
   "10005822050": { "domicile": false, "date": "décembre 2026" },
   "10005567093": { "domicile": true, "fauteuil": true, "parking": true, "langues": ["français", "anglais"], "rdv": "Sur rendez-vous, du lundi au vendredi", "date": "décembre 2026" },
   "10005642722": { "domicile": true, "fauteuil": true, "parking": true, "horaires": ["7h – 19h", "7h – 19h", "7h – 19h", "7h – 19h", "7h – 19h", "7h – 12h", null], "date": "décembre 2026" },
-  "10005943716": { "domicile": true, "zones": ["Schoelcher", "Fort-de-France"], "date": "décembre 2026" }
+  "10005943716": { "domicile": true, "zones": ["Schoelcher", "Fort-de-France"], "date": "décembre 2026" },
+  "10106645780": { "domicile": true, "date": "décembre 2026" }
 }

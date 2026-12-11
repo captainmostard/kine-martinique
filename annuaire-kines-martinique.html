@@ -2060,7 +2060,8 @@ const INFOS_KINES = [
 ["10005822050","Kinésithérapie du sport, Thérapie manuelle"],
 ["10005567093","Rééducation périnéale et urologique, rééducation ano-rectale, périnée de la femme enceinte, pré/post-partum, douleurs pelviennes, endométriose, cancer du sein, sexologie, Pilates"],
 ["10005642722","Périnéologie féminine et masculine, périnéologie pédiatrique, rééducation ano-rectale, pré/post-partum, Pilates, sexologie, douleurs pelviennes, endométriose, cancer du sein, sport"],
-["10005678346","Rééducation en pelvi-périnéologie"]
+["10005678346","Rééducation en pelvi-périnéologie"],
+["10106645780","Kinésithérapie générale, kiné du sport, cancer du sein"]
 ];
 INFOS_KINES.forEach(([rpps, sp]) => { const r = D.find(x => x.rpps === rpps); if (r) { r.spec2 = sp; r[4] += ', infos du praticien'; } });
 // Kinés qui exercent uniquement à domicile : [rpps, téléphone, communes desservies]. Aucune adresse n'est publiée,
@@ -2068,11 +2069,17 @@ INFOS_KINES.forEach(([rpps, sp]) => { const r = D.find(x => x.rpps === rpps); if
 const DOMICILE_SEUL = [
 ["10005943716","06 96 29 43 19",["Schoelcher","Fort-de-France"]]
 ];
-DOMICILE_SEUL.forEach(([rpps, tel, secteurs]) => { const r = D.find(x => x.rpps === rpps); if (r) { delete r.adr; r.tel = tel; r[1] = secteurs[0]; r.secteurs = secteurs; r[4] += ', infos du praticien'; } });
+DOMICILE_SEUL.forEach(([rpps, tel, secteurs]) => { const r = D.find(x => x.rpps === rpps); if (r) { delete r.adr; r.tel = tel; r[1] = secteurs[0]; r.secteurs = r.communes = secteurs; r[4] += ', infos du praticien'; } });
+// Kinés qui partagent leur temps entre deux cabinets : [rpps, communes, commune du téléphone affiché]. Les deux adresses restent dans r.adr,
+// et la fiche apparaît dans chaque commune. La première commune sert de commune principale (densité).
+const DEUX_COMMUNES = [
+["10106645780",["Ducos","Le François"],"Ducos"]
+];
+DEUX_COMMUNES.forEach(([rpps, liste, telA]) => { const r = D.find(x => x.rpps === rpps); if (r) { r[1] = liste[0]; r.communes = liste; if (r.tel && telA) r.tel += ` (${telA})`; } });
 // Fiches générées par outils/generer-fiches.mjs : page de chaque kiné et position de son cabinet.
 // Le nom sert de garde-fou : si les données ont changé sans régénérer les fiches, le lien n'est pas posé.
-(window.FICHES || []).forEach((f, i) => { const r = D[i]; if (r && r[0] === f[0]) { r.slug = f[1]; r.lat = f[2]; r.lon = f[3]; } });
-const dansCommune = (r, c) => r[1] === c || !!r.secteurs?.includes(c);
+(window.FICHES || []).forEach((f, i) => { const r = D[i]; if (r && r[0] === f[0]) { r.slug = f[1]; r.lat = f[2]; r.lon = f[3]; r.autres = f[4]; } });
+const dansCommune = (r, c) => r[1] === c || !!r.communes?.includes(c);
 const communes = [...new Set(D.map(r => r[1]))].sort((a,b)=>a.localeCompare(b,'fr'));
 const sel = document.getElementById('commune'), hSel = document.getElementById('h-commune');
 communes.forEach(c => { [sel, hSel].forEach(s => { const o = document.createElement('option'); o.value = c; o.textContent = c; s.appendChild(o); }); });
@@ -2126,21 +2133,23 @@ function majCarte(list){
     majCarte.cadrer = l => (dernier = l);
   }
   opoints.clearLayers();
-  const pts = list.filter(r => r.lat != null);
+  // Un kiné qui a deux cabinets a un point par cabinet, ou seulement celui de la commune choisie
+  const pts = list.flatMap(r => [{ r, c: r[1], lat: r.lat, lon: r.lon }, ...(r.autres || []).map(([c, lat, lon]) => ({ r, c, lat, lon }))]
+    .filter(p => p.lat != null && (!r.autres || !sel.value || p.c === sel.value)));
   // Un seul point par cabinet : la bulle donne tous les kinés qui s'y trouvent
   const lieux = new Map();
-  pts.forEach(r => { const k = r.lat + ',' + r.lon; lieux.has(k) ? lieux.get(k).push(r) : lieux.set(k, [r]); });
+  pts.forEach(p => { const k = p.lat + ',' + p.lon; lieux.has(k) ? lieux.get(k).push(p) : lieux.set(k, [p]); });
   lieux.forEach(ks => {
-    const m = L.circleMarker([ks[0].lat, ks[0].lon], { radius: rayon(), weight: 1.5, color: '#fff', fillColor: ks.some(r => r[3] !== 'seul') ? '#0f4f4a' : '#9aa7a2', fillOpacity: .9 });
+    const m = L.circleMarker([ks[0].lat, ks[0].lon], { radius: rayon(), weight: 1.5, color: '#fff', fillColor: ks.some(p => p.r[3] !== 'seul') ? '#0f4f4a' : '#9aa7a2', fillOpacity: .9 });
     const div = document.createElement('div');
     if (ks.length > 1) { const t = document.createElement('p'); t.textContent = ks.length + ' kinés à cet endroit'; div.append(t); }
-    [...ks].sort((a, b) => a[0].localeCompare(b[0], 'fr')).forEach(r => {
+    ks.map(p => p.r).sort((a, b) => a[0].localeCompare(b[0], 'fr')).forEach(r => {
       const a = document.createElement(r.slug ? 'a' : 'strong');
       a.textContent = r[0];
       if (r.slug) a.href = 'kine/' + r.slug + '.html';
       div.append(a, document.createElement('br'));
     });
-    div.append([...new Set(ks.map(r => r[1]))].join(', '));
+    div.append([...new Set(ks.map(p => p.c))].join(', '));
     m.bindPopup(div, { maxHeight: 220 });
     opoints.addLayer(m);
   });
@@ -2159,7 +2168,7 @@ function render(keep){
   if (!keep) shown = PAGE;
   const v = q.value.trim().toLowerCase(), c = sel.value, s = spec.value, st = statut.value;
   const list = D.filter(r =>
-    (!v || norm(r[0]+' '+(r.secteurs||[r[1]]).join(' ')+' '+(r.adr||'')).includes(norm(v))) &&
+    (!v || norm(r[0]+' '+(r.communes||[r[1]]).join(' ')+' '+(r.adr||'')).includes(norm(v))) &&
     (!c || dansCommune(r, c)) &&
     (!st || (st === 'verifie' ? r[3] !== 'seul' : r[3] === 'seul')) &&
     (!s || hasSpec(r, s)));
@@ -2168,7 +2177,7 @@ function render(keep){
     const sp = r.spec2 ? esc(r.spec2) : (r[2] === 'non renseignée' ? '<span class="nd">spécialité non renseignée</span>' : esc(r[2]));
     return `<li><span class="n">${String(i+1).padStart(3,'0')}</span>` +
       (r.slug ? `<a class="nm" href="kine/${esc(r.slug)}.html">${esc(r[0])}<span class="go" aria-hidden="true">Fiche →</span>` : `<span class="nm">${esc(r[0])}`) + `<span class="src">${esc(r[4])}${r.rpps ? ' · RPPS ' + esc(r.rpps) : ''}</span>` + (r.slug ? '</a>' : '</span>') +
-      `<span>${esc((r.secteurs || [r[1]]).join(', '))}${r.secteurs ? '<span class="adr">À domicile uniquement</span>' : r.adr ? `<span class="adr">${esc(r.adr)}</span>` : ''}</span><span class="sp">${sp}</span>` +
+      `<span>${esc((r.communes || [r[1]]).join(', '))}${r.secteurs ? '<span class="adr">À domicile uniquement</span>' : r.adr ? `<span class="adr">${esc(r.adr)}</span>` : ''}</span><span class="sp">${sp}</span>` +
       (r.tel ? `<span class="tel">${esc(r.tel)}</span>` : '<span class="tel none" title="Téléphone non indiqué">—</span>') +
       `<span class="st">${LABEL[r[3]]}</span></li>`;
   }).join('') || '<li class="empty">Aucun praticien ne correspond à ces filtres.</li>';
