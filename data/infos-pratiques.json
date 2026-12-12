@@ -4,5 +4,5 @@
   "10005642722": { "domicile": true, "fauteuil": true, "parking": true, "horaires": ["7h – 19h", "7h – 19h", "7h – 19h", "7h – 19h", "7h – 19h", "7h – 12h", null], "date": "décembre 2026" },
   "10005943716": { "domicile": true, "zones": ["Schoelcher", "Fort-de-France"], "date": "décembre 2026" },
   "10106645780": { "domicile": true, "date": "décembre 2026" },
-  "10005981294": { "fauteuil": true, "date": "décembre 2026" }
+  "10005981294": { "domicile": true, "fauteuil": true, "parking": false, "horaires": ["7h30 – 17h30 (balnéo jusqu’à 17h)", "7h30 – 17h30 (balnéo jusqu’à 17h)", "7h30 – 17h30 (balnéo jusqu’à 17h)", "7h30 – 17h30 (balnéo jusqu’à 17h)", "7h30 – 17h30 (balnéo jusqu’à 17h)", "Balnéothérapie le matin", null], "date": "décembre 2026" }
 }
