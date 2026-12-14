@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://annuaire-kines-martinique.fr/sitemap.xml
